@@ -35,4 +35,5 @@ Built the standalone `new-student-form` Angular 22 SSR app and integrated full b
 - Verified locally on server and live via Cloudflare HTTPS (`https://new-student.fourthway.am`): human browser UA → `HTTP/2 200` + `X-Robots-Tag` + `no-store`; `GPTBot` / `Googlebot` → `HTTP 403`; `/robots.txt` → `Disallow: /`; `/sitemap.xml` → `HTTP 404`.
 - Created Cloudflare proxied `A` DNS record `new-student.fourthway.am` → `206.189.58.224` (zone `fourthway.am`).
 - Extended Cloudflare zone WAF & Rate-Limit rulesets to cover `POST /api/new-student-forms/submit` (strict `Origin: https://new-student.fourthway.am` enforcement + L7 rate-limiting + Managed Challenge on suspicious traffic) and `new-student.fourthway.am` (Managed Challenge on `cf.client.bot` / `cf.threat_score > 5`).
-- Pending: GitHub Actions `DEPLOY_TOKEN` secret on `Borik92/new-student-form`, then committing & pushing `fourth-way-server`, `fourth-way-admin`, and `new-student-form` to `main`.
+- Configured `DEPLOY_TOKEN` GitHub Actions secret on `Borik92/new-student-form` matching the server deploy receiver.
+- Ready to commit & push `fourth-way-server`, `fourth-way-admin`, and `new-student-form` to `main` (triggering automatic deployments for all three).
