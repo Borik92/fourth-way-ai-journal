@@ -8,4 +8,5 @@ Refined the `new-student-form` UI layout, validation feedback animation, and pho
 - Added smooth enter and leave animations (`animate.enter="ui-field-error-enter"` / `animate.leave="ui-field-error-leave"` with `@keyframes` and `prefers-reduced-motion` support) for validation error messages in `src/app/shared/ui/ui-field.ts` and `src/styles.css`.
 - Removed the example phone number placeholder (`44 06 86 44`) from `src/app/pages/student-form/student-form-page.html` and `src/app/shared/components/phone-input/phone-input.ts`.
 - Made the top page header sticky (`sticky top-0 z-20`) in `src/app/pages/student-form/student-form-page.html`.
+- Made the phone country selector dropdown viewport-aware (`openUpward` auto-flip using `bottom-full mb-1.5` when space below is limited + clamped `max-height` and `preventScroll` focus) in `src/app/shared/components/phone-input/phone-input.ts` and `phone-input.html`.
 - Verified: 3/3 Vitest test files (11 tests) passed; `npm run build:prod` succeeded.
