@@ -12,4 +12,7 @@ Refined the `new-student-form` UI layout, validation feedback animation, and pho
 - Tightened desktop vertical spacing (compact sticky header, card padding, field spacing, and `h-10.5` inputs with `min-height: 3rem` preserved on coarse touch devices) so the full form fits on standard desktop screens without scrolling.
 - Matched error slot container height (`min-h-4.5`) to error text line-height (`leading-4.5`) in `src/app/shared/ui/ui-field.ts` so showing/hiding errors causes zero layout shift.
 - Added Armenian date placeholder (`օօ.աա.տտտտ`) overlay with click-to-open native picker on empty date inputs in `new-student-form`, and updated PDF export date formatting in `fourth-way-server` (`new-student-form-pdf.service.ts`) to English `MM.DD.YYYY` (`en-US` timestamps).
-- Verified: `fourth-way-server` 21/21 Jest suites (118 tests) + build passed; `new-student-form` 3/3 Vitest suites (11 tests) + `build:prod` passed.
+- Fixed `400 Bad Request` on submit caused by Chrome Autofill populating the hidden `website` honeypot input (renamed DOM `id`/`name` to `fw_check_9x`, marked `readonly` + `autocomplete="new-password"` + `data-lpignore="true"`).
+- Removed `Դուք պատրաստվում եք ուղարկել ձեր տվյալները։` from `confirm-submit-dialog.ts`.
+- Persisted submitted state in `localStorage` (`fw_new_student_form_submitted`) checked in `afterNextRender()` so refreshing the page keeps the form locked and shows the already-submitted screen.
+- Verified: `fourth-way-server` 21/21 Jest suites (118 tests) + build passed; `new-student-form` 3/3 Vitest suites (12 tests) + `build:prod` passed.
