@@ -32,6 +32,7 @@ Added enrollment history tracking by normalized phone number for re-entered stud
 - **Applicants Rejoining Student UI** (`pages/applicant/pages/list/*`, `components/applicant-history-modal/*`):
   - Marked applicants matching a student phone number with a teal `Rejoining` badge, row/card accent, tooltip with prior enrollment status/dates, and clickable History access even on single applications.
   - Added a **Previous Student Enrollments** section and `Rejoining student` summary pill inside `ApplicantHistoryModal`.
+  - Removed the green `mobile` phone icon next to phone numbers in the Applicants list (desktop table and mobile cards), keeping the clickable phone link and copy icon button.
 
 ## Verification
 - `fourth-way-server`: 21/21 Jest suites (129/129 tests) + `nest build` passed.
