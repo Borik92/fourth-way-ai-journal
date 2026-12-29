@@ -10,4 +10,5 @@ Refined the `new-student-form` UI layout, validation feedback animation, and pho
 - Made the top page header sticky (`sticky top-0 z-20`) in `src/app/pages/student-form/student-form-page.html`.
 - Made the phone country selector dropdown viewport-aware (`openUpward` auto-flip using `bottom-full mb-1.5` when space below is limited + clamped `max-height` and `preventScroll` focus) in `src/app/shared/components/phone-input/phone-input.ts` and `phone-input.html`.
 - Tightened desktop vertical spacing (compact sticky header, card padding, field spacing, and `h-10.5` inputs with `min-height: 3rem` preserved on coarse touch devices) so the full form fits on standard desktop screens without scrolling.
+- Matched error slot container height (`min-h-4.5`) to error text line-height (`leading-4.5`) in `src/app/shared/ui/ui-field.ts` so showing/hiding errors causes zero layout shift.
 - Verified: 3/3 Vitest test files (11 tests) passed; `npm run build:prod` succeeded.
