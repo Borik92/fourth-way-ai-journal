@@ -15,4 +15,5 @@ Refined the `new-student-form` UI layout, validation feedback animation, and pho
 - Fixed `400 Bad Request` on submit caused by Chrome Autofill populating the hidden `website` honeypot input (renamed DOM `id`/`name` to `fw_check_9x`, marked `readonly` + `autocomplete="new-password"` + `data-lpignore="true"`).
 - Removed `Դուք պատրաստվում եք ուղարկել ձեր տվյալները։` from `confirm-submit-dialog.ts`.
 - Persisted submitted state in `localStorage` (`fw_new_student_form_submitted`) checked in `afterNextRender()` so refreshing the page keeps the form locked and shows the already-submitted screen.
-- Verified: `fourth-way-server` 21/21 Jest suites (118 tests) + build passed; `new-student-form` 3/3 Vitest suites (12 tests) + `build:prod` passed.
+- Fixed responsive desktop/tablet/mobile admin header in `fourth-way-admin` (`header.component.html`, `header.component.scss`): enforced `white-space: nowrap` & `flex-shrink: 0` on all brand/nav/action elements, added subtle pill hover/active state + divider, hid subtitle at `<= 1180px`, and switched to the mobile drawer menu cleanly at `<= 1023px` (`down-lg`).
+- Verified: `fourth-way-server` 21/21 Jest suites (118 tests) + build; `new-student-form` 3/3 Vitest suites (12 tests) + `build:prod`; `fourth-way-admin` 12/12 Vitest suites (63 tests) + build.
