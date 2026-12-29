@@ -40,7 +40,8 @@ Added enrollment history tracking by normalized phone number for re-entered stud
   - Made the default Student Form email recipient environment-driven (`defaultStudentFormRecipientEmail`): `borikosipyan@gmail.com` in `environment.local.ts` for local builds and `donations@beingpresent.org` in `environment.prod.ts` and `environment.ts`.
   - Updated default Student Form email subjects in both `SendStudentFormsEmailModal` and `NewStudentFormService` to prefix with `Yerevan Center` (`Yerevan Center New Student Form(s)` / `Yerevan Center Inactive Student Form(s)`).
   - Added centered confirmation dialogs (`nzMaskClosable: false`) before downloading exported PDFs across both **Applicants** (`exportSelectedPdf`) and **Student Forms** (`exportPdf` — desktop rows, mobile cards, and Preview modal).
+  - Updated Student Forms badge/tooltip copy from `Re-entered` to `Rejoined`, extended server-side rejoin detection (`entryCount` and `GET /api/new-student-forms/:id/history`) to match students sharing either the same normalized phone number **or** the same normalized email (without double-counting), and displayed each entry's phone number in `StudentFormHistoryModal`.
 
 ## Verification
-- `fourth-way-server`: 21/21 Jest suites (131/131 tests) + `nest build` passed.
+- `fourth-way-server`: 21/21 Jest suites (132/132 tests) + `nest build` passed.
 - `fourth-way-admin`: 14/14 Vitest suites (72/72 tests) + production `ng build` passed.
