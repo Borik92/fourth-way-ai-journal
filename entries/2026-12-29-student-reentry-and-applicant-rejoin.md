@@ -1,0 +1,28 @@
+# 2026-12-29 — Student Re-entry History, Applicant Rejoining Indicator & Historical Leaving Dates
+
+## Summary
+Added enrollment history tracking by normalized phone number for re-entered students in **Student Forms**, cross-referenced student records in **Applicants** to flag rejoining students, and added optional `leftDate` support on admin student create/update so historical inactive students retain their real leaving dates.
+
+## Changes
+
+### Backend (`fourth-way-server`)
+- **Historical `leftDate` Support** (`create-new-student-form.dto.ts`, `new-student-form.service.ts`): Added optional validated `leftDate` (`YYYY-MM-DD`, non-future, `>= entryDate`) to `CreateNewStudentFormDto` / `UpdateNewStudentFormDto` for `inactive` students (falling back to today when omitted).
+- **Student Re-entry Count & History API** (`new-student-form.service.ts`, `new-student-form.controller.ts`):
+  - Added `entryCount` (grouped by normalized phone number) to `POST /api/new-student-forms/list`.
+  - Added `GET /api/new-student-forms/:id/history` returning all non-deleted enrollment records sharing the same normalized phone ordered by `entryDate DESC, createdDt DESC` along with active/inactive/new counts.
+- **Applicants Rejoining Student Cross-Reference** (`applicant.module.ts`, `applicant.service.ts`):
+  - Registered `NewStudentFormEntity` in `ApplicantModule`.
+  - Enriched `POST /api/applicant/list` with `studentHistory` (`entryCount`, `latestStatus`, `latestEntryDate`, `latestLeftDate`) matched by normalized phone number.
+  - Enriched `GET /api/applicant/:id/history` with `studentForms` listing all prior student enrollments for that phone number.
+
+### Admin (`fourth-way-admin`)
+- **Student Forms Re-entry UI** (`pages/new-student-forms/*`, `components/student-form-history-modal/*`):
+  - Marked re-entered students (`entryCount > 1`) with a purple left accent, clickable `N× Re-entered` badge, mobile summary bar, and row History button.
+  - Created standalone `StudentFormHistoryModal` displaying enrollment counts and a timeline of all enrollments (joined date, leaving date, birth date, email, status, and quick Preview).
+- **Applicants Rejoining Student UI** (`pages/applicant/pages/list/*`, `components/applicant-history-modal/*`):
+  - Marked applicants matching a student phone number with a teal `Rejoining` badge, row/card accent, tooltip with prior enrollment status/dates, and clickable History access even on single applications.
+  - Added a **Previous Student Enrollments** section and `Rejoining student` summary pill inside `ApplicantHistoryModal`.
+
+## Verification
+- `fourth-way-server`: 21/21 Jest suites (128/128 tests) + `nest build` passed.
+- `fourth-way-admin`: 13/13 Vitest suites (67/67 tests) + production `ng build` passed.

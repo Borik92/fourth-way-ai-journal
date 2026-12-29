@@ -9,6 +9,7 @@ Shared context log for AI agents and maintainers working across the Fourth Way w
 - `new-student-form` — Standalone non-SEO Angular 22 SSR student intake form (`https://new-student-form.fourthway.am`)
 
 ## Journal Entries
+- [2026-12-29 — Student Re-entry History, Applicant Rejoining Indicator & Historical Leaving Dates](entries/2026-12-29-student-reentry-and-applicant-rejoin.md)
 - [2026-12-29 — Admin Settings New Student Form Email Reminders](entries/2026-12-29-new-student-form-email-reminders.md)
 - [2026-12-29 — Student Status Workflow, Inactive PDF & Modal Scroll Lock](entries/2026-12-29-student-status-workflow.md)
 - [2026-12-29 — New Student Form UI Polish](entries/2026-12-29-new-student-form-ui-polish.md)
