@@ -6,7 +6,7 @@ Shared context log for AI agents and maintainers working across the Fourth Way w
 - `fourth-way-server` — NestJS 11 + TypeORM + PostgreSQL API (`https://api.fourthway.am`)
 - `fourth-way-frontend` — Public Angular 22 SSR website (`https://fourthway.am`)
 - `fourth-way-admin` — Admin Angular 22 SSR + ng-zorro-antd workspace (`https://admin.fourthway.am`)
-- `new-student-form` — Standalone non-SEO Angular 22 SSR student intake form (`https://new-student.fourthway.am`)
+- `new-student-form` — Standalone non-SEO Angular 22 SSR student intake form (`https://new-student-form.fourthway.am`)
 
 ## Journal Entries
 - [2026-12-29 — New Student Form UI Polish](entries/2026-12-29-new-student-form-ui-polish.md)
