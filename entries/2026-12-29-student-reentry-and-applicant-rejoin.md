@@ -30,11 +30,13 @@ Added enrollment history tracking by normalized phone number for re-entered stud
   - Added inline copy-to-clipboard icon buttons next to both phone number and email on Student Forms desktop rows and mobile cards, styled identically to Applicants' green `#10b981` / `#059669` hover copy icon button.
   - Combined the separate `Full name`, `Phone number`, and `E-mail` filter inputs on Student Forms into a single unified `Search by name, phone, or email` input backed by a new `search` filter on `POST /api/new-student-forms/list` (supporting full name in either order, email, raw phone, and normalized/local Armenian phone digits, with backward-compatible URL/storage restoration).
   - Added a required `Date of leaving the school / Դպրոցից հեռանալու ամսաթիվ` picker (defaulting to today, non-future, `>= entryDate`) inside `SendStudentFormsEmailModal` for active → inactive emails, wired through `leftDate` on `POST /api/new-student-forms/send-email` so generated PDFs, filenames, and saved student `leftDate` all use the chosen leaving date before sending.
+  - Added server- and UI-side sorting for `Phone number`, `E-mail`, and `Status` columns on Student Forms (`sortBy` now accepts `phoneNumber`, `email`, and `status`).
+  - Added a reusable Admin-styled `PhoneInput` (`platform/shared/components/phone-input/*`) with searchable country flag + dial-code selector (defaulting to Armenia `+374`, excluding `AZ`, parsing existing E.164 values, and auto-detecting pasted `+...` numbers) and per-country `libphonenumber-js` validation, wired into `StudentFormEditorModal`.
 - **Applicants Rejoining Student UI** (`pages/applicant/pages/list/*`, `components/applicant-history-modal/*`):
   - Marked applicants matching a student phone number with a teal `Rejoining` badge, row/card accent, tooltip with prior enrollment status/dates, and clickable History access even on single applications.
   - Added a **Previous Student Enrollments** section and `Rejoining student` summary pill inside `ApplicantHistoryModal`.
   - Removed the green `mobile` phone icon next to phone numbers in the Applicants list (desktop table and mobile cards), keeping the clickable phone link and copy icon button.
 
 ## Verification
-- `fourth-way-server`: 21/21 Jest suites (130/130 tests) + `nest build` passed.
-- `fourth-way-admin`: 13/13 Vitest suites (69/69 tests) + production `ng build` passed.
+- `fourth-way-server`: 21/21 Jest suites (131/131 tests) + `nest build` passed.
+- `fourth-way-admin`: 14/14 Vitest suites (71/71 tests) + production `ng build` passed.
