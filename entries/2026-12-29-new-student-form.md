@@ -25,5 +25,12 @@ Built the standalone `new-student-form` Angular 22 SSR app and integrated full b
 - Built `NewStudentForms` page with search filters (full name, phone, email, birth date range, entry date range), cross-page multi-select checkboxes, bilingual form preview modal, per-item PDF export button, Send Email dialog (default `donations@beingpresent.org`, email validation, message textarea, selected PDF attachments), and permission-gated Create/Edit/Delete.
 - Verified: 12/12 Vitest suites (63 tests) passed; `npm run build` succeeded.
 
-## Remaining / Next Step
-- Phase 4: Configure `new-student.fourthway.am` subdomain DNS, Nginx reverse proxy + bot/AI blocking + edge rate limits on `/api/new-student-forms/submit`, SSR service, `/hooks/deploy/new-student-form` deploy hook, production server `.env` (`PUBLIC_CORS_ORIGINS` + Gmail SMTP), and GitHub `DEPLOY_TOKEN` secret.
+## Server & Deployment Configuration (Phase 4)
+- Configured PM2 process `New_student_form_4046` (`/root/projects/new-student-form`, Node 22, port `4046`, `TRUST_PROXY_HEADERS=true`) in `/root/deploy/ecosystem.config.cjs` and saved PM2 process list.
+- Added `new-student-form` target to `/root/deploy/deploy-receiver.mjs`, `/root/deploy/apply-release.sh`, and `/etc/nginx/sites-available/deploy.fourthway.am` (`POST https://deploy.fourthway.am/hooks/deploy/new-student-form`).
+- Added `/etc/nginx/conf.d/new-student-rate-limit.conf` (`student_submit_limit` 2r/m, `student_site_limit` 30r/m, `student_conn_limit`, and `$is_blocked_bot` UA map for AI scrapers, search crawlers, and CLI bots).
+- Added `/etc/nginx/sites-available/new-student.fourthway.am` using existing wildcard Cloudflare Origin SSL cert (`*.fourthway.am`), `X-Robots-Tag`, `403` on bots/AI, `404` on `/sitemap.xml` and `/llms.txt`, and `/robots.txt` passthrough.
+- Updated `/etc/nginx/sites-available/api.fourthway.am` with dedicated `location = /api/new-student-forms/submit` (`client_max_body_size 16k`, `limit_req` burst 3 nodelay, `limit_conn` 5, `POST`/`OPTIONS` only).
+- Updated production `/root/projects/fourth-way-server/.env` to include `https://new-student.fourthway.am` in `CORS_ORIGINS` and Gmail SMTP configuration (`yerevan2be@gmail.com`).
+- Verified locally on server: human browser UA → `200` + `X-Robots-Tag` + `no-store`; `GPTBot` / `Googlebot` → `403`; `/robots.txt` → `Disallow: /`; `/sitemap.xml` → `404`.
+- Pending user dashboard steps: Cloudflare DNS `A` record for `new-student` → `206.189.58.224` (Proxied) and GitHub Actions `DEPLOY_TOKEN` secret on `Borik92/new-student-form`, followed by pushing all 3 repos to `main`.
