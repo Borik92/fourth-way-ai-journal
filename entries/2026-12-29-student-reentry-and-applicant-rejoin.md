@@ -36,6 +36,7 @@ Added enrollment history tracking by normalized phone number for re-entered stud
   - Marked applicants matching a student phone number with a teal `Rejoining` badge, row/card accent, tooltip with prior enrollment status/dates, and clickable History access even on single applications.
   - Added a **Previous Student Enrollments** section and `Rejoining student` summary pill inside `ApplicantHistoryModal`.
   - Removed the green `mobile` phone icon next to phone numbers in the Applicants list (desktop table and mobile cards), keeping the clickable phone link and copy icon button.
+  - Fixed `<nz-select>` upward placement (`nzPlacement="topRight"`) across the entire admin app by removing the legacy `.ant-select-dropdown { position: absolute; }` override in `styles.scss` (which collapsed CDK overlay height to `0px` and caused upward dropdowns to render downward off-screen), and added `32px` bottom padding to both Applicants and Student Forms list containers.
 
 ## Verification
 - `fourth-way-server`: 21/21 Jest suites (131/131 tests) + `nest build` passed.
