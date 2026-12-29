@@ -1,0 +1,32 @@
+# 2026-12-29 — Student Status Workflow, Inactive PDF & Modal Scroll Lock
+
+## Summary
+Added `new`, `regular`, and `inactive` student statuses with multi-select status filtering (defaulting to `new`), automatic status transitions and Inactive Student Form PDF generation on email send, bulk delete, inline/modal status editing, and background scroll locking behind admin dialogs.
+
+## Changes
+
+### Backend (`fourth-way-server`)
+- **Schema & Migration** (`new-student-form.entity.ts`, `app.module.ts`): Added `status` (`'new' | 'regular' | 'inactive'`, default `'new'`) and nullable `left_date` (`date`) columns + composite index `(deleted, status, created_dt)` via idempotent pre-sync SQL migration.
+- **DTOs & Endpoints** (`create-new-student-form.dto.ts`, `get-new-student-form-list.dto.ts`, `update-new-student-form-status.dto.ts`, `delete-many-new-student-forms.dto.ts`, `new-student-form.controller.ts`):
+  - Added `statuses` multi-filter array to `POST /api/new-student-forms/list`.
+  - Added `PATCH /api/new-student-forms/:id/status` and `POST /api/new-student-forms/delete-many` (both protected by `new_student_forms: 'edit'`).
+  - Public submissions always start as `'new'`; admin create/update accept optional `status`.
+- **PDF & Email Transitions** (`new-student-form-pdf.service.ts`, `new-student-form.service.ts`):
+  - Rejects `send-email` when selected students have mixed statuses or include `'inactive'`.
+  - Sending email for `'new'` students attaches `New Student Form` PDFs and automatically transitions them to `'regular'`.
+  - Sending email for `'regular'` students attaches `Inactive Student Form` PDFs (`Ոչ ակտիվ ուսանողի հարցաթերթիկ`) including `Date of leaving the school / Դպրոցից հեռանալու ամսաթիվ` (`MM.DD.YYYY`, sending date without hours), saves `leftDate`, and transitions them to `'inactive'`.
+  - Exporting an `'inactive'` student's PDF renders the `Inactive Student Form` template with their stored `leftDate`.
+
+### Admin (`fourth-way-admin`)
+- **Status Filter & Persistence** (`new-student-forms.ts`, `new-student-forms.html`, `new-student-forms.scss`):
+  - Added multi-select Status dropdown (`New`, `Regular`, `Inactive`) defaulting to `['new']` and persisted alongside all other filters, sorting (`Submitted` descending default), and pagination in URL query params + `localStorage`.
+  - Added `Status` column with inline dropdown for editors (`canEdit`) and colored tags for read-only users, plus status selector in `student-form-editor-modal`.
+- **Selection Actions & Modals**:
+  - Disables `Send Email` (with explanatory tooltip) when selection includes `'inactive'` students or mixed statuses; hides `Send Email` in `student-form-preview-modal` for `'inactive'` students and renders the `Inactive Student Form` layout + leaving date.
+  - Added bulk `Delete` toolbar button (available for any selected items including mixed statuses and `'inactive'`).
+  - Updated `send-student-forms-email-modal` to show a status-transition notice and default subject (`New Student Form` vs `Inactive Student Form`).
+- **Scroll Lock** (`src/assets/styles/global.scss`): Locked background `html`/`body` scrolling while any ng-zorro modal mask is open (`html:has(.ant-modal-mask)`).
+
+## Verification
+- `fourth-way-server`: 21/21 Jest suites (120/120 tests) + `nest build` + visual inspection of rendered `Inactive Student Form` PDF passed.
+- `fourth-way-admin`: 12/12 Vitest suites (65/65 tests) + production `ng build` passed.
