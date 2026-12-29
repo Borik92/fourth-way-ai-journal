@@ -19,6 +19,7 @@ Added enrollment history tracking by normalized phone number for re-entered stud
 - **Student Forms Re-entry UI** (`pages/new-student-forms/*`, `components/student-form-history-modal/*`):
   - Marked re-entered students (`entryCount > 1`) with a purple left accent, clickable `N× Re-entered` badge, mobile summary bar, and row History button.
   - Created standalone `StudentFormHistoryModal` displaying enrollment counts and a timeline of all enrollments (joined date, leaving date, birth date, email, status, and quick Preview).
+  - Fixed desktop `Actions` cell height misalignment on multi-line rows by keeping `<td class="actions-cell">` as a native `table-cell` and moving flex layout to an inner `.actions-cell-inner` wrapper.
 - **Applicants Rejoining Student UI** (`pages/applicant/pages/list/*`, `components/applicant-history-modal/*`):
   - Marked applicants matching a student phone number with a teal `Rejoining` badge, row/card accent, tooltip with prior enrollment status/dates, and clickable History access even on single applications.
   - Added a **Previous Student Enrollments** section and `Rejoining student` summary pill inside `ApplicantHistoryModal`.
