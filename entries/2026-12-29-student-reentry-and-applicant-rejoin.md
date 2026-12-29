@@ -24,6 +24,8 @@ Added enrollment history tracking by normalized phone number for re-entered stud
   - Set default page size to `20` on both `Student Forms` and `Applicants` and enabled page-size switching (`10 / 20 / 50 / 100`) on both desktop tables and mobile pagination with `nzPlacement="topRight"` (opens upward above the pagination bar so it never clips under the bottom edge) and URL/state persistence.
   - Simplified "enrollment(s)" wording across Student Forms and Applicants history labels/tooltips to plain phrasing (`joined N times`, `Student History`, `All Entries`, `Previous School History`).
   - Formatted all display dates (`Birth date`, `Entry date`, `Left date`) across Student Forms list, mobile cards, and history dialogs as `dd MMM yyyy` (e.g. `15 Sep 1990`) to match the `Submitted` column, while keeping PDF export and Form Preview in `MM.DD.YYYY`.
+  - Renamed localStorage state key `fw_new_student_forms_list_state` → `fw_student_forms_list_state` (with one-time legacy key migration) and renamed PostgreSQL table `new_student_form` → `student_form` via an idempotent pre-sync `ALTER TABLE ... RENAME TO` migration in `app.module.ts`.
+  - Backfilled `created_dt` date portion on today's imported inactive prod records to match each student's `entry_date` while preserving the original `+04:00` time-of-day.
 - **Applicants Rejoining Student UI** (`pages/applicant/pages/list/*`, `components/applicant-history-modal/*`):
   - Marked applicants matching a student phone number with a teal `Rejoining` badge, row/card accent, tooltip with prior enrollment status/dates, and clickable History access even on single applications.
   - Added a **Previous Student Enrollments** section and `Rejoining student` summary pill inside `ApplicantHistoryModal`.
