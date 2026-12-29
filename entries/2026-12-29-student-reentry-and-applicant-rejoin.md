@@ -28,10 +28,11 @@ Added enrollment history tracking by normalized phone number for re-entered stud
   - Backfilled `created_dt` date portion on today's imported inactive prod records to match each student's `entry_date` while preserving the original `+04:00` time-of-day.
   - Added seamless **Back to History** return navigation when opening a student Preview from `StudentFormHistoryModal` so closing/going back from Preview restores the History dialog instead of dropping back to the list.
   - Added inline copy-to-clipboard icon buttons next to both phone number and email on Student Forms desktop rows and mobile cards.
+  - Combined the separate `Full name`, `Phone number`, and `E-mail` filter inputs on Student Forms into a single unified `Search by name, phone, or email` input backed by a new `search` filter on `POST /api/new-student-forms/list` (supporting full name in either order, email, raw phone, and normalized/local Armenian phone digits, with backward-compatible URL/storage restoration).
 - **Applicants Rejoining Student UI** (`pages/applicant/pages/list/*`, `components/applicant-history-modal/*`):
   - Marked applicants matching a student phone number with a teal `Rejoining` badge, row/card accent, tooltip with prior enrollment status/dates, and clickable History access even on single applications.
   - Added a **Previous Student Enrollments** section and `Rejoining student` summary pill inside `ApplicantHistoryModal`.
 
 ## Verification
-- `fourth-way-server`: 21/21 Jest suites (128/128 tests) + `nest build` passed.
-- `fourth-way-admin`: 13/13 Vitest suites (67/67 tests) + production `ng build` passed.
+- `fourth-way-server`: 21/21 Jest suites (129/129 tests) + `nest build` passed.
+- `fourth-way-admin`: 13/13 Vitest suites (68/68 tests) + production `ng build` passed.
