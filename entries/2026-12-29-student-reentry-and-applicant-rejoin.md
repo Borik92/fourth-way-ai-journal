@@ -21,6 +21,7 @@ Added enrollment history tracking by normalized phone number for re-entered stud
   - Created standalone `StudentFormHistoryModal` displaying enrollment counts and a timeline of all enrollments (joined date, leaving date, birth date, email, status, and quick Preview).
   - Fixed desktop `Actions` cell height misalignment on multi-line rows by keeping `<td class="actions-cell">` as a native `table-cell` and moving flex layout to an inner `.actions-cell-inner` wrapper.
   - Changed the `Status` column and mobile card header to display read-only colored status tags only, moving status changes exclusively to `StudentFormEditorModal` where selecting `Inactive` reveals a required `Date of leaving the school / Դպրոցից հեռանալու ամսաթիվ` picker defaulting to today.
+  - Set default page size to `20` on both `Student Forms` and `Applicants` and enabled page-size switching (`10 / 20 / 50 / 100`) on both desktop tables and mobile pagination with URL/state persistence.
 - **Applicants Rejoining Student UI** (`pages/applicant/pages/list/*`, `components/applicant-history-modal/*`):
   - Marked applicants matching a student phone number with a teal `Rejoining` badge, row/card accent, tooltip with prior enrollment status/dates, and clickable History access even on single applications.
   - Added a **Previous Student Enrollments** section and `Rejoining student` summary pill inside `ApplicantHistoryModal`.
