@@ -16,8 +16,9 @@ Added a per-user **Notifications** section in Admin Settings allowing any authen
 
 ### Admin (`fourth-way-admin`)
 - **Settings Navigation & Route** (`settings.html`, `settings.routes.ts`): Added `Notifications` (`/admin/settings/notifications`) right under `Security & Passkeys` for all logged-in users.
-- **Notifications Settings Page** (`pages/settings/pages/notifications/*`): Created standalone `NotificationsSettings` component with an enable/disable toggle (`nz-switch`), live status badge (`Enabled`/`Disabled`), validated email input, and Save/Cancel controls backed by `AuthService.getNotificationSettings()` / `updateNotificationSettings()`.
+- **Notifications Settings Page** (`pages/settings/pages/notifications/*`): Created standalone `NotificationsSettings` component with an enable/disable toggle (`nz-switch`), live status badge (`Enabled`/`Disabled`), validated email input (with required asterisk highlighted red only when invalid), and Save/Cancel controls backed by `AuthService.getNotificationSettings()` / `updateNotificationSettings()`.
+- **Status Rename (`regular` → `active`) & Active PDF Export/Preview** (`fourth-way-server`, `fourth-way-admin`): Renamed student status `regular` to `active` (`Active` label) with an idempotent DB migration (`UPDATE "new_student_form" SET "status" = 'active' WHERE "status" = 'regular'`) and legacy filter fallback; exporting PDF or opening Form Preview for an `active` student now renders the `Inactive Student Form` template with today's `Date of leaving the school` (`MM.DD.YYYY`), matching the emailed PDF.
 
 ## Verification
-- `fourth-way-server`: 21/21 Jest suites (125/125 tests) + `nest build` passed.
-- `fourth-way-admin`: 13/13 Vitest suites (66/66 tests) + production `ng build` passed.
+- `fourth-way-server`: 21/21 Jest suites (126/126 tests) + `nest build` passed.
+- `fourth-way-admin`: 13/13 Vitest suites (67/67 tests) + production `ng build` passed.
