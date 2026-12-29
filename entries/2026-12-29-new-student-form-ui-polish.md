@@ -9,4 +9,5 @@ Refined the `new-student-form` UI layout, validation feedback animation, and pho
 - Removed the example phone number placeholder (`44 06 86 44`) from `src/app/pages/student-form/student-form-page.html` and `src/app/shared/components/phone-input/phone-input.ts`.
 - Made the top page header sticky (`sticky top-0 z-20`) in `src/app/pages/student-form/student-form-page.html`.
 - Made the phone country selector dropdown viewport-aware (`openUpward` auto-flip using `bottom-full mb-1.5` when space below is limited + clamped `max-height` and `preventScroll` focus) in `src/app/shared/components/phone-input/phone-input.ts` and `phone-input.html`.
+- Tightened desktop vertical spacing (compact sticky header, card padding, field spacing, and `h-10.5` inputs with `min-height: 3rem` preserved on coarse touch devices) so the full form fits on standard desktop screens without scrolling.
 - Verified: 3/3 Vitest test files (11 tests) passed; `npm run build:prod` succeeded.
