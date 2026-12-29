@@ -7,4 +7,5 @@ Refined the `new-student-form` UI layout, validation feedback animation, and pho
 - Placed Birth date and Entry date inputs on separate full-width lines in `src/app/pages/student-form/student-form-page.html` so every field stacks cleanly with consistent alignment.
 - Added smooth enter and leave animations (`animate.enter="ui-field-error-enter"` / `animate.leave="ui-field-error-leave"` with `@keyframes` and `prefers-reduced-motion` support) for validation error messages in `src/app/shared/ui/ui-field.ts` and `src/styles.css`.
 - Removed the example phone number placeholder (`44 06 86 44`) from `src/app/pages/student-form/student-form-page.html` and `src/app/shared/components/phone-input/phone-input.ts`.
+- Made the top page header sticky (`sticky top-0 z-20`) in `src/app/pages/student-form/student-form-page.html`.
 - Verified: 3/3 Vitest test files (11 tests) passed; `npm run build:prod` succeeded.
