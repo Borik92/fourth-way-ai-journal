@@ -42,6 +42,7 @@ Added enrollment history tracking by normalized phone number for re-entered stud
   - Added centered confirmation dialogs (`nzMaskClosable: false`) before downloading exported PDFs across both **Applicants** (`exportSelectedPdf`) and **Student Forms** (`exportPdf` — desktop rows, mobile cards, and Preview modal).
   - Updated Student Forms badge/tooltip copy from `Re-entered` to `Rejoined`, extended server-side rejoin detection (`entryCount` and `GET /api/new-student-forms/:id/history`) to match students sharing either the same normalized phone number **or** the same normalized email (without double-counting), and displayed each entry's phone number in `StudentFormHistoryModal`.
   - Updated global modal layout (`assets/styles/global.scss`) so all admin dialogs on mobile (`<= 768px`) and Student Forms dialogs on all viewports are vertically centered (`top: 0`), expand up to nearly the full viewport height (`calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))`) with clean top/bottom gaps, pin `.ant-modal-header` and `.ant-modal-footer`, and scroll strictly inside `.ant-modal-body`.
+  - Automatically scrolled the `Date of leaving the school` field into view inside `StudentFormEditorModal` whenever the user switches a student's status to `Inactive`.
 
 ## Verification
 - `fourth-way-server`: 21/21 Jest suites (132/132 tests) + `nest build` passed.
