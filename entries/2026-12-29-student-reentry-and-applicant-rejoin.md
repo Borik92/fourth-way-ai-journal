@@ -39,7 +39,8 @@ Added enrollment history tracking by normalized phone number for re-entered stud
   - Fixed `<nz-select>` upward placement (`nzPlacement="topRight"`) across the entire admin app by removing the legacy `.ant-select-dropdown { position: absolute; }` override in `styles.scss` (which collapsed CDK overlay height to `0px` and caused upward dropdowns to render downward off-screen), and added `32px` bottom padding to both Applicants and Student Forms list containers.
   - Made the default Student Form email recipient environment-driven (`defaultStudentFormRecipientEmail`): `borikosipyan@gmail.com` in `environment.local.ts` for local builds and `donations@beingpresent.org` in `environment.prod.ts` and `environment.ts`.
   - Updated default Student Form email subjects in both `SendStudentFormsEmailModal` and `NewStudentFormService` to prefix with `Yerevan Center` (`Yerevan Center New Student Form(s)` / `Yerevan Center Inactive Student Form(s)`).
+  - Added centered confirmation dialogs (`nzMaskClosable: false`) before downloading exported PDFs across both **Applicants** (`exportSelectedPdf`) and **Student Forms** (`exportPdf` — desktop rows, mobile cards, and Preview modal).
 
 ## Verification
 - `fourth-way-server`: 21/21 Jest suites (131/131 tests) + `nest build` passed.
-- `fourth-way-admin`: 14/14 Vitest suites (71/71 tests) + production `ng build` passed.
+- `fourth-way-admin`: 14/14 Vitest suites (72/72 tests) + production `ng build` passed.
