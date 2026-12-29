@@ -26,7 +26,7 @@ Added `new`, `regular`, and `inactive` student statuses with multi-select status
   - Added bulk `Delete` toolbar button (available for any selected items including mixed statuses and `'inactive'`).
   - Updated `send-student-forms-email-modal` to show a status-transition notice and default subject (`New Student Form` vs `Inactive Student Form`).
 - **Scroll Lock** (`src/assets/styles/global.scss`): Locked background `html`/`body` scrolling while any ng-zorro modal mask is open (`html:has(.ant-modal-mask)`).
-- **Collapsible Responsive Filters** (`applicant/pages/list/*`, `new-student-forms/*`): Added a unified collapsible `Filters` toggle button (with active-filter count badge, rotating chevron, `aria-expanded`/`aria-controls`, and smooth CSS grid-row collapse) at `<= 1024px` (`down-lg` / tablet & mobile) on both the `Applicants` and `New Student Forms` pages.
+- **Collapsible Responsive Filters & Mobile Cards** (`applicant/pages/list/*`, `new-student-forms/*`): Added a unified collapsible `Filters` toggle button (with active-filter count badge, rotating chevron, `aria-expanded`/`aria-controls`, and smooth CSS grid-row collapse) at `<= 1024px` on both `Applicants` and `New Student Forms`, and redesigned `New Student Forms` mobile action bar and cards (`.mobile-student-card`) to match `Applicants` (avatar initial circle, clickable header selection with blue highlight, inline status selector/tag, phone + copy button, email, compact dates row, and action footer).
 
 ## Verification
 - `fourth-way-server`: 21/21 Jest suites (120/120 tests) + `nest build` + visual inspection of rendered `Inactive Student Form` PDF passed.
